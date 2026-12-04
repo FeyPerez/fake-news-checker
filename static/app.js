@@ -17,8 +17,8 @@ const MOCK_ANSWER = {
     { word: "said", weight: -0.27 },
     { word: "spokesman", weight: -0.12 }
   ],
-  explain_method: "lr_weights",
-  model_version: "stub",
+  explain_method: "gradient_x_input",
+  model_version: "mock (not a real result)",
   time_ms: 12.3,
   warnings: ["Mixed language detected"]
 };

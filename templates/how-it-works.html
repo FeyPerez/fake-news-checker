@@ -34,12 +34,12 @@
 </section>
 <main class="content">
     <ol class="steps">
-      <li><div class="step-no">1</div><div><h3>Data</h3><p>The model learns from public collections of real and fake news in English and Filipino. See Data and cleaning for the details.</p></div></li>
+      <li><div class="step-no">1</div><div><h3>Data</h3><p>The model learns from public collections of real and fake news: ISOT, the training outlets of misinfo-general and the training part of PFNC (English), and Fake News Filipino (Filipino). English and Filipino get equal weight. See Data and cleaning for the details.</p></div></li>
       <li><div class="step-no">2</div><div><h3>Cleaning</h3><p>We remove website names, links, duplicates and other clues that would let the model cheat instead of reading the content.</p></div></li>
-      <li><div class="step-no">3</div><div><h3>Features</h3><p>Each article is turned into numbers based on which words it uses and how often, using <span class="term" tabindex="0" data-tip="TF-IDF gives each word a weight. It goes up when a word is frequent in an article and down when many articles use it.">TF-IDF</span>.</p></div></li>
-      <li><div class="step-no">4</div><div><h3>Model</h3><p>[TBD: the final model name will be added after the team picks it.]</p></div></li>
-      <li><div class="step-no">5</div><div><h3>Testing</h3><p>We test on articles the model did not see while learning, and report scores for each language.</p></div></li>
-      <li><div class="step-no">6</div><div><h3>Explaining</h3><p>For each answer, the page lists the words that pushed the model toward fake or real, so you can see what it relied on.</p></div></li>
+      <li><div class="step-no">3</div><div><h3>Features</h3><p>The model splits each article into word pieces and reads the first 512 of them, so it sees each word in its context. In the labs we also tried word counts with <span class="term" tabindex="0" data-tip="TF-IDF gives each word a weight. It goes up when a word is frequent in an article and down when many articles use it.">TF-IDF</span>, which did worse on articles from unseen sources.</p></div></li>
+      <li><div class="step-no">4</div><div><h3>Model</h3><p><span class="term" tabindex="0" data-tip="XLM-RoBERTa is a transformer language model pre-trained on text in about 100 languages, including Tagalog.">XLM-RoBERTa</span> large, fine-tuned for 2 epochs on our data. One single model handles English, Filipino and Taglish. An article is labeled fake when its estimated probability of FAKE is 50% or more.</p></div></li>
+      <li><div class="step-no">5</div><div><h3>Testing</h3><p>We test on articles the model did not see while learning, and report scores for each language. See Model evaluation for the final scores.</p></div></li>
+      <li><div class="step-no">6</div><div><h3>Explaining</h3><p>For each answer, the page lists the words that pushed the model toward fake or real, so you can see what it relied on. They come from <span class="term" tabindex="0" data-tip="Gradient times input measures how much each word piece changed the answer, then joins the pieces back into whole words.">gradient &times; input</span>.</p></div></li>
     </ol>
 
     <h2 class="section-title">Beyond classification</h2>
@@ -47,13 +47,15 @@
 
     <h2 class="section-title">Limits</h2>
     <div class="limits">
-      <p>The model can be wrong, especially on articles from sources it has not seen.</p>
+      <p>The model can be wrong, especially on articles from sources it has not seen (0.808 and 0.772 macro F1 on unseen English outlets).</p>
       <p>It reads word patterns and does not check facts.</p>
       <p>The highlighted words influenced the model. They are not proof that an article is false.</p>
+      <p>It often marks real Filipino tabloid-style news as fake.</p>
+      <p>It reads only the first 512 word pieces of a long article.</p>
     </div>
 
     <h2 class="section-title">Glossary</h2>
-    <dl class="glossary"><div><dt>TF-IDF</dt><dd>TF-IDF gives each word a weight. It goes up when a word is frequent in an article and down when many articles use it.</dd></div><div><dt>Logistic Regression</dt><dd>Logistic Regression learns one weight per word and turns them into a probability. Its weights are easy to read.</dd></div><div><dt>Macro F1</dt><dd>Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.</dd></div><div><dt>Test set</dt><dd>A test set is a group of articles kept locked away during training, used only to score the finished model.</dd></div><div><dt>Leak or shortcut</dt><dd>A leak or shortcut is a clue, like a website name, that lets a model guess the label without reading the content.</dd></div><div><dt>Taglish</dt><dd>Taglish is text that mixes Tagalog or Filipino with English.</dd></div><div><dt>Topic modeling (LDA)</dt><dd>LDA topic modeling finds groups of words that often appear together, which we read as topics.</dd></div><div><dt>Clustering (k-means)</dt><dd>k-means clustering groups articles that look similar to each other.</dd></div></dl>
+    <dl class="glossary"><div><dt>TF-IDF</dt><dd>TF-IDF gives each word a weight. It goes up when a word is frequent in an article and down when many articles use it.</dd></div><div><dt>Logistic Regression</dt><dd>Logistic Regression learns one weight per word and turns them into a probability. Its weights are easy to read.</dd></div><div><dt>XLM-RoBERTa</dt><dd>XLM-RoBERTa is a transformer language model pre-trained on text in about 100 languages, including Tagalog. We fine-tuned it to tell real from fake.</dd></div><div><dt>Gradient &times; input</dt><dd>Gradient times input measures how much each word piece changed the answer, then joins the pieces back into whole words.</dd></div><div><dt>Macro F1</dt><dd>Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.</dd></div><div><dt>Test set</dt><dd>A test set is a group of articles kept locked away during training, used only to score the finished model.</dd></div><div><dt>Leak or shortcut</dt><dd>A leak or shortcut is a clue, like a website name, that lets a model guess the label without reading the content.</dd></div><div><dt>Taglish</dt><dd>Taglish is text that mixes Tagalog or Filipino with English.</dd></div><div><dt>Topic modeling (LDA)</dt><dd>LDA topic modeling finds groups of words that often appear together, which we read as topics.</dd></div><div><dt>Clustering (k-means)</dt><dd>k-means clustering groups articles that look similar to each other.</dd></div></dl>
 
   </main>
 <footer class="site-foot">

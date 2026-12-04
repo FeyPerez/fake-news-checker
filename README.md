@@ -128,16 +128,18 @@ This runs the 20 texts in `tests/test_texts.csv` and checks the answer shape, th
 
 | Test set | Language | Macro F1 |
 |---|---|---|
-| ISOT test split | English | [TBD] |
-| Fake News Filipino test | Filipino | [TBD] |
-| PFNC | English, Philippine news | [TBD] |
+| ISOT test split | English | 0.999 |
+| Fake News Filipino test | Filipino | 0.975 |
+| PFNC test part (split by article) | English, Philippine news | 0.972 (0.955 without the satire site) |
+| WELFake test half | English, outside sources | 0.808 |
+| misinfo-general locked outlets | English, unseen outlets | 0.772 |
 
-Fill these in only when the team lead sends the final numbers.
+Final model v2 (XLM-RoBERTa large), each locked test scored once. The hand-collected Filipino set from unseen outlets is not scored yet.
 
 **Limits:**
 
 - The model is weaker on articles from sources it did not see in training.
-- PFNC labels come from website credibility, not from checking each article.
+- PFNC labels come from website credibility, not from checking each article. The PFNC test part shares its websites with the training part.
 - The final model often marks REAL Filipino tabloid-style news as fake. In our check it called only 15% of real Pilipino Mirror articles real (GMA 90%, Rappler 92%). The site shows a warning on Filipino and Taglish text.
 - The model reads only the first 512 tokens (word pieces), roughly the first few hundred words, of an article. The site shows a warning when a text is longer.
 - Mixed Filipino and English text is harder, and language detection is less certain for it.
