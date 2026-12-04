@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model evaluation</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/bg.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="wordmark" href="/"><strong>Fake News Checker</strong><span>Group 2, CpEE 403</span></a>
+    <nav aria-label="Main"><a href="/">Checker</a><a href="/data-cleaning">Data and cleaning</a><a href="/evaluation" aria-current="page">Model evaluation</a><a href="/how-it-works">How Our AI Works</a></nav>
+    <div class="swatches" role="group" aria-label="Color palette">
+      <button class="swatch" type="button" data-palette="auto" aria-label="Change colors automatically" title="Auto"></button>
+      <button class="swatch" type="button" data-palette="blush" aria-label="Blush palette" title="Blush"></button>
+      <button class="swatch" type="button" data-palette="sand" aria-label="Sand palette" title="Sand"></button>
+      <button class="swatch" type="button" data-palette="sage" aria-label="Sage palette" title="Sage"></button>
+      <button class="swatch" type="button" data-palette="lavender" aria-label="Lavender palette" title="Lavender"></button>
+    </div>
+    <button class="link-btn" id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+<section class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Model evaluation</h1>
+      <p>Scores are always reported separately for each language, never as one combined number.</p>
+    </div>
+    
+  </div>
+</section>
+<main class="content has-float">
+    <div class="scores">
+      <div class="score"><p>English, ISOT test split</p><strong>[TBD]</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
+      <div class="score"><p>Filipino, Fake News Filipino test</p><strong>[TBD]</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
+      <div class="score"><p>Philippine English news, PFNC</p><strong>[TBD]</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
+    </div>
+
+    <h2 class="section-title">Details by test set</h2>
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Test sets">
+        <button class="tab" role="tab" id="t-en" aria-controls="p-en" type="button">English</button>
+        <button class="tab" role="tab" id="t-fil" aria-controls="p-fil" type="button">Filipino</button>
+        <button class="tab" role="tab" id="t-ph" aria-controls="p-ph" type="button">Philippine news</button>
+      </div>
+
+      <div class="panel tabpanel" role="tabpanel" id="p-en" aria-labelledby="t-en">
+        <h3>English: ISOT test split</h3>
+        <p>Articles from the same collection the model trained on, kept locked until scoring. It shows how well the model does on familiar sources.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Precision: of the articles the model called fake, how many really were fake.">Precision (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span>F1 (fake)</span><strong>[TBD]</strong></div><div class="metric"><span>Accuracy</span><strong>[TBD]</strong></div></div>
+        <h3>Confusion matrix</h3>
+        <div class="table-wrap"><table class="matrix">
+        <thead><tr><th></th><th>Predicted real</th><th>Predicted fake</th></tr></thead>
+        <tbody>
+          <tr><th>Actually real</th><td>[TBD]</td><td>[TBD]</td></tr>
+          <tr><th>Actually fake</th><td>[TBD]</td><td>[TBD]</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="panel tabpanel" role="tabpanel" id="p-fil" aria-labelledby="t-fil" hidden>
+        <h3>Filipino: Fake News Filipino test</h3>
+        <p>A held-out part of the Filipino dataset. Its articles come from the same outlets as the training data.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Precision: of the articles the model called fake, how many really were fake.">Precision (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span>F1 (fake)</span><strong>[TBD]</strong></div><div class="metric"><span>Accuracy</span><strong>[TBD]</strong></div></div>
+        <h3>Confusion matrix</h3>
+        <div class="table-wrap"><table class="matrix">
+        <thead><tr><th></th><th>Predicted real</th><th>Predicted fake</th></tr></thead>
+        <tbody>
+          <tr><th>Actually real</th><td>[TBD]</td><td>[TBD]</td></tr>
+          <tr><th>Actually fake</th><td>[TBD]</td><td>[TBD]</td></tr>
+        </tbody></table></div>
+        <h3>Filipino test with unseen sources</h3>
+        <p>A hand-collected set from outlets the model never saw, used for testing only. It shows whether the model works on Filipino articles from anywhere.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div></div>
+      </div>
+
+      <div class="panel tabpanel" role="tabpanel" id="p-ph" aria-labelledby="t-ph" hidden>
+        <h3>Philippine news: PFNC</h3>
+        <p>Philippine news in English, used for testing only. It shows whether a model trained mostly on US news also works on local news.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Precision: of the articles the model called fake, how many really were fake.">Precision (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span>F1 (fake)</span><strong>[TBD]</strong></div><div class="metric"><span>Accuracy</span><strong>[TBD]</strong></div></div>
+        <h3>Confusion matrix</h3>
+        <div class="table-wrap"><table class="matrix">
+        <thead><tr><th></th><th>Predicted real</th><th>Predicted fake</th></tr></thead>
+        <tbody>
+          <tr><th>Actually real</th><td>[TBD]</td><td>[TBD]</td></tr>
+          <tr><th>Actually fake</th><td>[TBD]</td><td>[TBD]</td></tr>
+        </tbody></table></div>
+        <h3>Read these results carefully</h3>
+        <ul class="plain">
+          <li>PFNC labels come from website credibility, not from checking each article.</li>
+          <li>A true article copied onto a flagged site counts as fake.</li>
+          <li>Satire counts as fake in the main results, and scores are also reported without the satire site.</li>
+        </ul>
+        <div class="chart-slot">The per-site chart will appear here after the final scores are confirmed.</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Which test answers which question</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Question</th><th>Test set</th></tr></thead>
+        <tbody>
+          <tr><td>How well does it do on familiar English sources?</td><td>ISOT test split</td></tr>
+          <tr><td>How well does it do on familiar Filipino sources?</td><td>Fake News Filipino test</td></tr>
+          <tr><td>Does a model trained mostly on US news work on Philippine news?</td><td>PFNC</td></tr>
+          <tr><td>Do scores depend on particular websites?</td><td>PFNC, grouped by site</td></tr>
+          <tr><td>Does it work on Filipino articles from other outlets?</td><td>Filipino test with unseen sources</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Weak spots</h2>
+    <div class="limits">
+      <p><strong>Articles from unseen sources.</strong> Scores drop when the article comes from a website the model never saw in training.</p>
+      <p><strong>PFNC labels come from the website, not the article.</strong> A true article on a flagged site is labeled fake, so PFNC results need careful reading.</p>
+      <p><strong>Filipino label direction.</strong> The original Filipino file uses the opposite label codes, so we flipped them when loading the data.</p>
+      <p>[TBD: final figures for each weak spot after the final scores are confirmed.]</p>
+    </div>
+
+  </main>
+<footer class="site-foot">
+  <p>Works with English, Filipino and Taglish text. The score is an estimate from word patterns, not a fact-check.</p>
+  <p>Fake News Checker, Group 2, CpEE 403, Batangas State University.</p>
+</footer>
+<script src="/static/tabs.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Our AI Works</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/bg.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="wordmark" href="/"><strong>Fake News Checker</strong><span>Group 2, CpEE 403</span></a>
+    <nav aria-label="Main"><a href="/">Checker</a><a href="/data-cleaning">Data and cleaning</a><a href="/evaluation">Model evaluation</a><a href="/how-it-works" aria-current="page">How Our AI Works</a></nav>
+    <div class="swatches" role="group" aria-label="Color palette">
+      <button class="swatch" type="button" data-palette="auto" aria-label="Change colors automatically" title="Auto"></button>
+      <button class="swatch" type="button" data-palette="blush" aria-label="Blush palette" title="Blush"></button>
+      <button class="swatch" type="button" data-palette="sand" aria-label="Sand palette" title="Sand"></button>
+      <button class="swatch" type="button" data-palette="sage" aria-label="Sage palette" title="Sage"></button>
+      <button class="swatch" type="button" data-palette="lavender" aria-label="Lavender palette" title="Lavender"></button>
+    </div>
+    <button class="link-btn" id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+<section class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>How Our AI Works</h1>
+      <p>From raw news articles to an estimated probability, in plain steps.</p>
+    </div>
+    
+  </div>
+</section>
+<main class="content">
+    <ol class="steps">
+      <li><div class="step-no">1</div><div><h3>Data</h3><p>The model learns from public collections of real and fake news in English and Filipino. See Data and cleaning for the details.</p></div></li>
+      <li><div class="step-no">2</div><div><h3>Cleaning</h3><p>We remove website names, links, duplicates and other clues that would let the model cheat instead of reading the content.</p></div></li>
+      <li><div class="step-no">3</div><div><h3>Features</h3><p>Each article is turned into numbers based on which words it uses and how often, using <span class="term" tabindex="0" data-tip="TF-IDF gives each word a weight. It goes up when a word is frequent in an article and down when many articles use it.">TF-IDF</span>.</p></div></li>
+      <li><div class="step-no">4</div><div><h3>Model</h3><p>[TBD: the final model name will be added after the team picks it.]</p></div></li>
+      <li><div class="step-no">5</div><div><h3>Testing</h3><p>We test on articles the model did not see while learning, and report scores for each language.</p></div></li>
+      <li><div class="step-no">6</div><div><h3>Explaining</h3><p>For each answer, the page lists the words that pushed the model toward fake or real, so you can see what it relied on.</p></div></li>
+    </ol>
+
+    <h2 class="section-title">Beyond classification</h2>
+    <p>We also look at what fake articles talk about, separately for English and Filipino, using <span class="term" tabindex="0" data-tip="LDA topic modeling finds groups of words that often appear together, which we read as topics.">topic modeling</span> and <span class="term" tabindex="0" data-tip="k-means clustering groups articles that look similar to each other.">clustering</span>. [TBD: findings from Members 3 and 4 will be added here.]</p>
+
+    <h2 class="section-title">Limits</h2>
+    <div class="limits">
+      <p>The model can be wrong, especially on articles from sources it has not seen.</p>
+      <p>It reads word patterns and does not check facts.</p>
+      <p>The highlighted words influenced the model. They are not proof that an article is false.</p>
+    </div>
+
+    <h2 class="section-title">Glossary</h2>
+    <dl class="glossary"><div><dt>TF-IDF</dt><dd>TF-IDF gives each word a weight. It goes up when a word is frequent in an article and down when many articles use it.</dd></div><div><dt>Logistic Regression</dt><dd>Logistic Regression learns one weight per word and turns them into a probability. Its weights are easy to read.</dd></div><div><dt>Macro F1</dt><dd>Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.</dd></div><div><dt>Test set</dt><dd>A test set is a group of articles kept locked away during training, used only to score the finished model.</dd></div><div><dt>Leak or shortcut</dt><dd>A leak or shortcut is a clue, like a website name, that lets a model guess the label without reading the content.</dd></div><div><dt>Taglish</dt><dd>Taglish is text that mixes Tagalog or Filipino with English.</dd></div><div><dt>Topic modeling (LDA)</dt><dd>LDA topic modeling finds groups of words that often appear together, which we read as topics.</dd></div><div><dt>Clustering (k-means)</dt><dd>k-means clustering groups articles that look similar to each other.</dd></div></dl>
+
+  </main>
+<footer class="site-foot">
+  <p>Works with English, Filipino and Taglish text. The score is an estimate from word patterns, not a fact-check.</p>
+  <p>Fake News Checker, Group 2, CpEE 403, Batangas State University.</p>
+</footer>
+
+</body>
+</html>

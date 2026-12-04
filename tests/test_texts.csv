@@ -1,0 +1,20 @@
+id,text,expected_language,expected_warnings
+EN-short-1,Council approves new budget for road repairs,English,Very short text
+EN-short-2,Scientists report new findings on coral reefs,English,Very short text
+EN-long-1,"The city council met on Tuesday to discuss the new budget. Officials said the plan includes money for road repairs, public libraries and flood control. Residents will be able to share their views at a public hearing next month before the final vote.",English,
+EN-long-2,A regional weather office said a tropical storm is expected to bring heavy rain to coastal areas over the weekend. Local governments have asked families near rivers to prepare emergency bags and to follow official advisories on evacuation centers.,English,
+EN-long-3,"The university announced that enrollment for the next semester will open in January. Students are encouraged to check their accounts, settle any balances and consult their advisers before choosing subjects for the coming term.",English,
+EN-long-4,A local bakery has expanded its menu to include seasonal pastries made from ingredients grown by nearby farmers. The owner said the change was meant to support the community and to reduce delivery costs during the busy holiday months.,English,
+EN-long-5,"The health department reminded residents to wash their hands often, drink clean water and visit the nearest clinic when symptoms last more than three days. Posters with simple tips will be placed in markets and schools across the district.",English,
+FIL-short-1,Pinagtibay ng konseho ang bagong badyet,Filipino,Very short text
+FIL-short-2,Inanunsyo ng ahensya ang bagong iskedyul ng bakuna,Filipino,Very short text
+FIL-long-1,"Sinabi ng mga opisyal na ang bagong proyekto ay magbibigay ng trabaho sa mga residente ng bayan. Ayon sa pahayag, magsisimula ang konstruksyon sa susunod na buwan at inaasahang matatapos bago matapos ang taon.",Filipino,
+FIL-long-2,Nagsagawa ang barangay ng paglilinis sa mga kanal upang maiwasan ang pagbaha ngayong tag-ulan. Hinihikayat ng mga opisyal ang mga residente na itapon nang maayos ang kanilang basura at makiisa sa mga susunod na gawain.,Filipino,
+FIL-long-3,"Ayon sa lokal na pamahalaan, ang mga magsasaka ay makakatanggap ng tulong para sa binhi at pataba sa susunod na panahon ng pagtatanim. Maaaring magpatala ang mga interesadong magsasaka sa tanggapan ng agrikultura sa kanilang bayan.",Filipino,
+TAG-long-1,The mayor announced the new traffic scheme on Monday and said that ang mga motorista should expect changes along the main highway. Officials will hold a briefing para sa public so everyone can ask questions before the rules start next week.,Taglish,Mixed language detected
+TAG-long-2,"Many students said the new schedule is helpful, pero ang iba ay nagtanong kung puwede bang magdagdag ng study rooms sa library. The principal said the request will be reviewed, and the final decision will be posted on the bulletin board by the end of the month.",Taglish,Mixed language detected
+TAG-long-3,"The barangay hall will give free seedlings to families who want to start a small vegetable garden. Sinabi ng organizers that the project can help lower food costs, and interested residents only need to register at the hall during office hours this week.",Taglish,Mixed language detected
+EDGE-numbers,12345 67890,English,Very short text
+EDGE-caps,BREAKING NEWS THE GOVERNMENT HAS ANNOUNCED A NEW PROGRAM THAT WILL HELP FAMILIES ACROSS THE COUNTRY AND OFFICIALS SAY MORE DETAILS WILL BE SHARED IN THE COMING DAYS DURING A PRESS BRIEFING AT THE MAIN OFFICE,English,
+EDGE-one-word,Hello,English,Very short text
+EDGE-punctuation-heavy,"Wait... what?! The announcement came late on Friday, and nobody at the office knew what it meant; however, the spokesperson promised a full explanation, with examples, charts and answers to questions, early next week.",English,

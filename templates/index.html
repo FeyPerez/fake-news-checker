@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake News Checker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/bg.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="wordmark" href="/"><strong>Fake News Checker</strong><span>Group 2, CpEE 403</span></a>
+    <nav aria-label="Main"><a href="/" aria-current="page">Checker</a><a href="/data-cleaning">Data and cleaning</a><a href="/evaluation">Model evaluation</a><a href="/how-it-works">How Our AI Works</a></nav>
+    <div class="swatches" role="group" aria-label="Color palette">
+      <button class="swatch" type="button" data-palette="auto" aria-label="Change colors automatically" title="Auto"></button>
+      <button class="swatch" type="button" data-palette="blush" aria-label="Blush palette" title="Blush"></button>
+      <button class="swatch" type="button" data-palette="sand" aria-label="Sand palette" title="Sand"></button>
+      <button class="swatch" type="button" data-palette="sage" aria-label="Sage palette" title="Sage"></button>
+      <button class="swatch" type="button" data-palette="lavender" aria-label="Lavender palette" title="Lavender"></button>
+    </div>
+    <button class="link-btn" id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+<section class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Checker</h1>
+      <p>Paste a news article and see the estimated probability that it is fake, with the words that drove the answer.</p>
+    </div>
+    <span class="pill" id="modelPill">Model: [TBD]</span>
+  </div>
+</section>
+<main class="content has-float">
+    <dl class="readout" aria-label="Latest result summary">
+      <div><dt>Verdict</dt><dd id="kVerdict">None yet</dd></div>
+      <div><dt>Estimated probability of FAKE</dt><dd id="kProb">N/A</dd></div>
+      <div><dt>Language</dt><dd id="kLang">N/A</dd></div>
+      <div><dt>Response time</dt><dd id="kTime">N/A</dd></div>
+    </dl>
+
+    <div class="grid-main">
+      <section class="panel" aria-labelledby="inTitle">
+        <div class="panel-head">
+          <h2 id="inTitle">Article text</h2>
+          <span class="counter" id="counter">0 words, 0 characters</span>
+        </div>
+        <textarea id="text" placeholder="Paste a headline or a full article in English, Filipino or Taglish."></textarea>
+        <input type="file" id="file" accept=".txt" hidden>
+        <div class="actions">
+          <button id="checkBtn" class="btn btn-primary" type="button">Check article</button>
+          <button id="uploadBtn" class="btn" type="button">Upload .txt file</button>
+          <span class="spacer"></span>
+          <button id="clearBtn" class="btn" type="button">Clear</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <p class="hint">Press Ctrl + Enter to check. Uploads must be .txt files up to about 200 KB.</p>
+      </section>
+
+      <section class="panel sheet" id="sheet" aria-labelledby="outTitle" aria-live="polite">
+        <div class="panel-head">
+          <h2 id="outTitle">Result</h2>
+          <button class="btn btn-small" id="copyBtn" type="button" hidden>Copy summary</button>
+        </div>
+
+        <div class="empty" id="empty">
+          <strong>No result yet</strong>
+          Paste an article on the left and choose Check article.
+        </div>
+
+        <div id="resultBody" hidden>
+          <div class="verdict" id="verdict">
+            <div class="verdict-icon" id="verdictIcon" aria-hidden="true"></div>
+            <div>
+              <div class="verdict-label" id="label"></div>
+              <small>Predicted label</small>
+            </div>
+          </div>
+
+          <p class="prob-label">Estimated probability of FAKE</p>
+          <p class="prob-value" id="pfake"></p>
+          <div class="meter" id="meter" role="meter" aria-label="Estimated probability of FAKE" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="meter-fill" id="meterFill"></div>
+            <div class="meter-mid"></div>
+          </div>
+          <div class="meter-scale"><span>0%, leans real</span><span>50%</span><span>100%, leans fake</span></div>
+
+          <dl class="facts">
+            <div><dt>Language</dt><dd id="lang"></dd></div>
+            <div><dt>Model</dt><dd id="model"></dd></div>
+            <div><dt>Time</dt><dd id="time"></dd></div>
+          </dl>
+
+          <div id="warnings"></div>
+
+          <div class="words">
+            <h3>Words that influenced the model</h3>
+            <p class="legend">Up arrow pushes toward fake. Down arrow pushes toward real.</p>
+            <div class="chips" id="words"></div>
+            <p class="note">These words influenced the model. They are not proof that the article is false.</p>
+          </div>
+
+          <details class="fold why">
+            <summary>Why this result?</summary>
+            <ul id="whyList"></ul>
+          </details>
+
+          <!-- Member 3: highlighted article text goes in this div -->
+          <div id="highlights"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="guide" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">What this tool does and does not do</h2>
+      <ul>
+        <li><strong>It reads word patterns. It does not check facts.</strong><span>It cannot tell whether a claim is true. It only compares the writing with the real and fake articles it learned from.</span></li>
+        <li><strong>The score is an estimate.</strong><span>It shows how much the text looks like the fake articles the model learned from, not a verdict from a fact-checker.</span></li>
+        <li><strong>Highlighted words are clues, not proof.</strong><span>They show what pushed the model one way or the other.</span></li>
+        <li><strong>Articles from unseen sources are our weak spot.</strong><span>Treat the result with extra care when the article comes from a website the model did not train on.</span></li>
+        <li><strong>Mixed Filipino and English text is harder.</strong><span>Language detection is less certain for <span class="term" tabindex="0" data-tip="Taglish is text that mixes Tagalog or Filipino with English.">Taglish</span>.</span></li>
+      </ul>
+    </section>
+
+  </main>
+<footer class="site-foot">
+  <p>Works with English, Filipino and Taglish text. The score is an estimate from word patterns, not a fact-check.</p>
+  <p>Fake News Checker, Group 2, CpEE 403, Batangas State University.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

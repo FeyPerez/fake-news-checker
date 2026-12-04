@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# No datasets on GitHub (team rule)
+data/
+datasets/
+*.csv
+!tests/test_texts.csv

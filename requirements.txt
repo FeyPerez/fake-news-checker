@@ -1,0 +1,8 @@
+flask>=3.0
+gunicorn>=22.0
+
+# Needed only for MODEL_BACKEND=lr.  Ask Ezra which scikit-learn version saved
+# the model and pin the SAME version, for example:
+#   scikit-learn==1.5.2
+#   joblib
+#   numpy

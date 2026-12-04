@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data and cleaning</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/bg.js" defer></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="wordmark" href="/"><strong>Fake News Checker</strong><span>Group 2, CpEE 403</span></a>
+    <nav aria-label="Main"><a href="/">Checker</a><a href="/data-cleaning" aria-current="page">Data and cleaning</a><a href="/evaluation">Model evaluation</a><a href="/how-it-works">How Our AI Works</a></nav>
+    <div class="swatches" role="group" aria-label="Color palette">
+      <button class="swatch" type="button" data-palette="auto" aria-label="Change colors automatically" title="Auto"></button>
+      <button class="swatch" type="button" data-palette="blush" aria-label="Blush palette" title="Blush"></button>
+      <button class="swatch" type="button" data-palette="sand" aria-label="Sand palette" title="Sand"></button>
+      <button class="swatch" type="button" data-palette="sage" aria-label="Sage palette" title="Sage"></button>
+      <button class="swatch" type="button" data-palette="lavender" aria-label="Lavender palette" title="Lavender"></button>
+    </div>
+    <button class="link-btn" id="themeBtn" type="button">Dark mode</button>
+  </div>
+</header>
+<section class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Data and cleaning</h1>
+      <p>Where our articles come from, which clues we found in them, and how we removed those clues.</p>
+    </div>
+    
+  </div>
+</section>
+<main class="content">
+    <section class="callout">
+      <h2>Why cleaning matters</h2>
+      <p>A model can score very high by spotting website clues instead of reading the content. We call these clues <span class="term" tabindex="0" data-tip="A leak or shortcut is a clue, like a website name, that lets a model guess the label without reading the content.">leaks or shortcuts</span>. Before training, we searched each dataset for them and removed them, so the model has to learn from the writing itself.</p>
+    </section>
+
+    <h2 class="section-title">The four datasets</h2>
+    <p>Open each dataset to see what we found in it.</p>
+    
+      <details class="fold" open>
+        <summary>ISOT Fake and Real News <span class="tag">English, mostly US news</span></summary>
+        <p>Real and fake English news articles with a title, text, subject and date.</p>
+        <div class="two-col">
+          <div><h3>Clues we found</h3><ul><li>Real articles often began with a news-agency dateline, such as a city name followed by Reuters.</li><li>Fake articles often had links, Twitter handles, photo credits, a site name, and title tags like (VIDEO).</li><li>The two classes used different quote and apostrophe styles.</li><li>The subject column almost gave the label away.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Dropped the subject and date columns.</li><li>Removed datelines, source names, links, handles and credit lines.</li><li>Removed title tags and made quote marks consistent.</li><li>Removed empty, duplicate and very short texts.</li></ul></div>
+        </div>
+      </details>
+    
+      <details class="fold" >
+        <summary>Fake News Filipino <span class="tag">Filipino</span></summary>
+        <p>News articles written mostly in Filipino. It has no source information, so we cannot test by website.</p>
+        <div class="two-col">
+          <div><h3>Clues we found</h3><ul><li>Real articles were much longer than fake ones.</li><li>Real articles had Source lines and read-more prompts.</li><li>Real articles named mainstream outlets.</li><li>The original file used the opposite label codes from ours.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Removed source lines, call-to-action lines and outlet names.</li><li>Flipped the labels so 1 means fake and 0 means real.</li><li>Removed duplicates.</li><li>Compared error rates by article length.</li></ul></div>
+        </div>
+      </details>
+    
+      <details class="fold" >
+        <summary>PFNC, Philippine Fake News Corpus <span class="tag">English, Philippine news</span></summary>
+        <p>Philippine news in English, mostly. We use it for testing only, never for training or tuning.</p>
+        <div class="two-col">
+          <div><h3>Clues we found</h3><ul><li>Labels come from how credible the website is, not from checking each article.</li><li>One fake source is a satire site, which counts as fake in the main results.</li><li>Site names and web links appeared inside article text.</li><li>Some fake sources have very few articles.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Dropped author, URL and date columns.</li><li>Removed site names and web links from the text.</li><li>Kept the site name only for per-site checks.</li><li>Reported scores with and without the satire site.</li></ul></div>
+        </div>
+      </details>
+    
+      <details class="fold" >
+        <summary>WELFake, non-ISOT part <span class="tag">English, optional extra test</span></summary>
+        <p>A larger collection of English articles. Much of it repeats ISOT, so only the part that does not overlap is used.</p>
+        <div class="two-col">
+          <div><h3>Clues we found</h3><ul><li>A large share of its rows are copies of ISOT articles.</li><li>Real articles ended with publisher names in the title.</li><li>Some fake entries were not in English.</li><li>Its label code was the reverse of its documentation.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Kept only the part that does not overlap ISOT.</li><li>Removed publisher endings, links, empty texts and duplicates.</li><li>Removed non-English rows.</li><li>Marked it as an optional extra test. Ask the team for its current status.</li></ul></div>
+        </div>
+      </details>
+
+    <h2 class="section-title">Safeguards we follow</h2>
+    <ul class="plain">
+      <li>Test sets are set aside early and locked before any training.</li>
+      <li>PFNC is for testing only. We never train or tune on it.</li>
+      <li>Every random step uses the same fixed seed, so results can be repeated.</li>
+      <li>Scores are reported for each language, never as one combined number.</li>
+      <li>If top words turn out to be site names or source tags, we treat it as a leak and clean again.</li>
+    </ul>
+
+  </main>
+<footer class="site-foot">
+  <p>Works with English, Filipino and Taglish text. The score is an estimate from word patterns, not a fact-check.</p>
+  <p>Fake News Checker, Group 2, CpEE 403, Batangas State University.</p>
+</footer>
+
+</body>
+</html>
