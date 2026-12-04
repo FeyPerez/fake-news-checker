@@ -10,7 +10,13 @@ Group 2, CpEE 403, Batangas State University.
 
 ## Screenshots
 
-[TBD: add screenshots of the Checker page on a laptop and a phone]
+Checker page on a laptop:
+
+![Checker page on a laptop](docs/screenshots/checker-laptop.png)
+
+Checker page on a phone:
+
+<img src="docs/screenshots/checker-phone.png" alt="Checker page on a phone" width="320">
 
 ## What the site does
 
@@ -105,7 +111,9 @@ Errors return HTTP 400 with `{"error": "plain message"}`. `GET /health` returns 
 python test_api.py
 ```
 
-This runs the 20 texts in `tests/test_texts.csv` and checks the answer shape, the expected language and warnings, and the error cases.
+This runs the 19 texts in `tests/test_texts.csv` and checks the answer shape, the expected language and warnings, and the error cases.
+
+**Speed on the real model** (`python timing_test.py` while the site runs; full table in `tests/timing_results.md`): the 19 test texts took a median of 35 ms per article round trip (max 46 ms) on a laptop with an RTX 3050 GPU, all under the 1-second goal. The detected language matched what we expected for all 19.
 
 ## Project files
 
