@@ -34,9 +34,9 @@
 </section>
 <main class="content has-float">
     <div class="scores">
-      <div class="score"><p>English, ISOT test split</p><strong>[TBD]</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
-      <div class="score"><p>Filipino, Fake News Filipino test</p><strong>[TBD]</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
-      <div class="score"><p>Philippine English news, PFNC</p><strong>[TBD]</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
+      <div class="score"><p>English, ISOT test split</p><strong>0.999</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
+      <div class="score"><p>Filipino, Fake News Filipino test</p><strong>0.975</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
+      <div class="score"><p>Philippine news, PFNC test part</p><strong>0.972</strong><p><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></p></div>
     </div>
 
     <h2 class="section-title">Details by test set</h2>
@@ -45,47 +45,48 @@
         <button class="tab" role="tab" id="t-en" aria-controls="p-en" type="button">English</button>
         <button class="tab" role="tab" id="t-fil" aria-controls="p-fil" type="button">Filipino</button>
         <button class="tab" role="tab" id="t-ph" aria-controls="p-ph" type="button">Philippine news</button>
+        <button class="tab" role="tab" id="t-un" aria-controls="p-un" type="button">Unseen sources</button>
       </div>
 
       <div class="panel tabpanel" role="tabpanel" id="p-en" aria-labelledby="t-en">
         <h3>English: ISOT test split</h3>
-        <p>Articles from the same collection the model trained on, kept locked until scoring. It shows how well the model does on familiar sources.</p>
-        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Precision: of the articles the model called fake, how many really were fake.">Precision (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span>F1 (fake)</span><strong>[TBD]</strong></div><div class="metric"><span>Accuracy</span><strong>[TBD]</strong></div></div>
-        <h3>Confusion matrix</h3>
+        <p>Articles from the same collection the model trained on, kept locked until scoring. It shows how well the model does on familiar sources. 3,850 articles.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>0.999</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Of the articles that really were real, how many the model called real.">Real called real</span></span><strong>1.000</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>0.999</strong></div><div class="metric"><span>F1 (fake)</span><strong>0.999</strong></div><div class="metric"><span>Accuracy</span><strong>0.999</strong></div></div>
+        <h3>Confusion matrix (share of each actual class)</h3>
         <div class="table-wrap"><table class="matrix">
         <thead><tr><th></th><th>Predicted real</th><th>Predicted fake</th></tr></thead>
         <tbody>
-          <tr><th>Actually real</th><td>[TBD]</td><td>[TBD]</td></tr>
-          <tr><th>Actually fake</th><td>[TBD]</td><td>[TBD]</td></tr>
+          <tr><th>Actually real</th><td>100.0%</td><td>0.0%</td></tr>
+          <tr><th>Actually fake</th><td>0.1%</td><td>99.9%</td></tr>
         </tbody></table></div>
       </div>
 
       <div class="panel tabpanel" role="tabpanel" id="p-fil" aria-labelledby="t-fil" hidden>
         <h3>Filipino: Fake News Filipino test</h3>
-        <p>A held-out part of the Filipino dataset. Its articles come from the same outlets as the training data.</p>
-        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Precision: of the articles the model called fake, how many really were fake.">Precision (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span>F1 (fake)</span><strong>[TBD]</strong></div><div class="metric"><span>Accuracy</span><strong>[TBD]</strong></div></div>
-        <h3>Confusion matrix</h3>
+        <p>A held-out part of the Filipino dataset. Its articles come from the same outlets as the training data. 601 articles.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>0.975</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Of the articles that really were real, how many the model called real.">Real called real</span></span><strong>0.980</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>0.970</strong></div><div class="metric"><span>F1 (fake)</span><strong>0.975</strong></div><div class="metric"><span>Accuracy</span><strong>0.975</strong></div></div>
+        <h3>Confusion matrix (share of each actual class)</h3>
         <div class="table-wrap"><table class="matrix">
         <thead><tr><th></th><th>Predicted real</th><th>Predicted fake</th></tr></thead>
         <tbody>
-          <tr><th>Actually real</th><td>[TBD]</td><td>[TBD]</td></tr>
-          <tr><th>Actually fake</th><td>[TBD]</td><td>[TBD]</td></tr>
+          <tr><th>Actually real</th><td>98.0%</td><td>2.0%</td></tr>
+          <tr><th>Actually fake</th><td>3.0%</td><td>97.0%</td></tr>
         </tbody></table></div>
         <h3>Filipino test with unseen sources</h3>
         <p>A hand-collected set from outlets the model never saw, used for testing only. It shows whether the model works on Filipino articles from anywhere.</p>
-        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div></div>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>Not scored yet</strong></div></div>
       </div>
 
       <div class="panel tabpanel" role="tabpanel" id="p-ph" aria-labelledby="t-ph" hidden>
         <h3>Philippine news: PFNC</h3>
-        <p>Philippine news in English, used for testing only. It shows whether a model trained mostly on US news also works on local news.</p>
-        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Precision: of the articles the model called fake, how many really were fake.">Precision (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>[TBD]</strong></div><div class="metric"><span>F1 (fake)</span><strong>[TBD]</strong></div><div class="metric"><span>Accuracy</span><strong>[TBD]</strong></div></div>
-        <h3>Confusion matrix</h3>
+        <p>Philippine news, mostly in English. The final model learned from 60% of these articles; this is the locked 20% test part (4,480 articles). Its websites also appear in training, so this is not a test on unseen websites. Without the satire site, macro F1 is 0.955 (3,677 articles).</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>0.972</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Of the articles that really were real, how many the model called real.">Real called real</span></span><strong>0.973</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>0.979</strong></div><div class="metric"><span>F1 (fake)</span><strong>0.963</strong></div><div class="metric"><span>Accuracy</span><strong>0.975</strong></div></div>
+        <h3>Confusion matrix (share of each actual class)</h3>
         <div class="table-wrap"><table class="matrix">
         <thead><tr><th></th><th>Predicted real</th><th>Predicted fake</th></tr></thead>
         <tbody>
-          <tr><th>Actually real</th><td>[TBD]</td><td>[TBD]</td></tr>
-          <tr><th>Actually fake</th><td>[TBD]</td><td>[TBD]</td></tr>
+          <tr><th>Actually real</th><td>97.3%</td><td>2.7%</td></tr>
+          <tr><th>Actually fake</th><td>2.1%</td><td>97.9%</td></tr>
         </tbody></table></div>
         <h3>Read these results carefully</h3>
         <ul class="plain">
@@ -93,7 +94,32 @@
           <li>A true article copied onto a flagged site counts as fake.</li>
           <li>Satire counts as fake in the main results, and scores are also reported without the satire site.</li>
         </ul>
-        <div class="chart-slot">The per-site chart will appear here after the final scores are confirmed.</div>
+        <h3>Results by website</h3>
+        <div class="table-wrap"><table>
+        <thead><tr><th>Website</th><th>Correct</th></tr></thead>
+        <tbody>
+          <tr><td>Inquirer (real)</td><td>98.3%</td></tr>
+          <tr><td>Manila Bulletin (real)</td><td>93.5%</td></tr>
+          <tr><td>Manila Times (real)</td><td>99.7%</td></tr>
+          <tr><td>News Media PH (fake, 29 articles)</td><td>86.2%</td></tr>
+          <tr><td>Pilipinas Online Updates (fake, 12 articles)</td><td>75.0%</td></tr>
+          <tr><td>Hot News Philippines (fake, 9 articles)</td><td>66.7%</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="panel tabpanel" role="tabpanel" id="p-un" aria-labelledby="t-un" hidden>
+        <h3>Unseen sources: English news from outlets the model never trained on</h3>
+        <p>These two tests show how the model does on articles from anywhere, not just from the collections it learned from. Our target for unseen sources was a macro F1 of at least 0.80, set before the results came in.</p>
+        <h3>WELFake test half (11,994 articles)</h3>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>0.808</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Of the articles that really were real, how many the model called real.">Real called real</span></span><strong>0.796</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>0.828</strong></div><div class="metric"><span>F1 (fake)</span><strong>0.791</strong></div><div class="metric"><span>Accuracy</span><strong>0.810</strong></div></div>
+        <h3>misinfo-general locked outlets (8,498 articles)</h3>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>0.772</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Of the articles that really were real, how many the model called real.">Real called real</span></span><strong>0.875</strong></div><div class="metric"><span><span class="term" tabindex="0" data-tip="Recall: of the articles that really were fake, how many the model caught.">Recall (fake)</span></span><strong>0.667</strong></div><div class="metric"><span>F1 (fake)</span><strong>0.737</strong></div><div class="metric"><span>Accuracy</span><strong>0.778</strong></div></div>
+        <h3>How far we came</h3>
+        <ul class="plain">
+          <li>Our Lab 2 model (TF-IDF with Logistic Regression) scored 0.558 on WELFake and 0.505 on the misinfo-general outlets it never saw. These were validation scores.</li>
+          <li>The final model scores 0.808 and 0.772 on the locked test parts. WELFake meets the 0.80 target; misinfo-general is still below it.</li>
+          <li>On misinfo-general, the model catches 66.7% of fake articles. Fake news from new outlets is the hardest case.</li>
+        </ul>
       </div>
     </div>
 
@@ -104,19 +130,23 @@
         <tbody>
           <tr><td>How well does it do on familiar English sources?</td><td>ISOT test split</td></tr>
           <tr><td>How well does it do on familiar Filipino sources?</td><td>Fake News Filipino test</td></tr>
-          <tr><td>Does a model trained mostly on US news work on Philippine news?</td><td>PFNC</td></tr>
+          <tr><td>Does it work on Philippine news?</td><td>PFNC test part (split by article)</td></tr>
+          <tr><td>Does it work on English news from outlets it never saw?</td><td>WELFake test half, misinfo-general locked outlets (see Unseen sources)</td></tr>
           <tr><td>Do scores depend on particular websites?</td><td>PFNC, grouped by site</td></tr>
-          <tr><td>Does it work on Filipino articles from other outlets?</td><td>Filipino test with unseen sources</td></tr>
+          <tr><td>Does it work on Filipino articles from other outlets?</td><td>Filipino test with unseen sources (not scored yet)</td></tr>
         </tbody>
       </table>
     </div>
 
     <h2 class="section-title">Weak spots</h2>
     <div class="limits">
-      <p><strong>Articles from unseen sources.</strong> Scores drop when the article comes from a website the model never saw in training.</p>
+      <p><strong>Articles from unseen sources.</strong> Much better than our first models, but still lower than on familiar sources: 0.808 and 0.772 macro F1 on English outlets the model never saw, against 0.972 to 0.999 on familiar ones.</p>
+      <p><strong>Real Filipino tabloid news.</strong> In a check on real articles only, the model called 15.2% of Pilipino Mirror articles real, against 90.0% for GMA and 92.1% for Rappler. A likely reason: many fake articles in our Filipino training data are written in a tabloid style.</p>
+      <p><strong>Short Filipino and Taglish text.</strong> Short Filipino and Taglish texts are often marked fake. In a check by hand, the same real Abante article was 0.0% FAKE in full (250 words) but 66.8% FAKE from its first 42 words. All 8 short Filipino and Taglish texts in our website test set were called fake. Full-length real articles from GMA and Abante were called real.</p>
+      <p><strong>Long articles.</strong> The model reads only the first 512 word pieces of an article.</p>
       <p><strong>PFNC labels come from the website, not the article.</strong> A true article on a flagged site is labeled fake, so PFNC results need careful reading.</p>
       <p><strong>Filipino label direction.</strong> The original Filipino file uses the opposite label codes, so we flipped them when loading the data.</p>
-      <p>[TBD: final figures for each weak spot after the final scores are confirmed.]</p>
+      <p><strong>Why the model learns from PFNC.</strong> The first version never trained on PFNC. It scored 0.297 macro F1 on PFNC and called only about 5% of real Philippine news real, so the final version learns from PFNC's training part.</p>
     </div>
 
   </main>

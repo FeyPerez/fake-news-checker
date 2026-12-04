@@ -17,8 +17,8 @@ const MOCK_ANSWER = {
     { word: "said", weight: -0.27 },
     { word: "spokesman", weight: -0.12 }
   ],
-  explain_method: "lr_weights",
-  model_version: "stub",
+  explain_method: "gradient_x_input",
+  model_version: "mock (not a real result)",
   time_ms: 12.3,
   warnings: ["Mixed language detected"]
 };
@@ -191,6 +191,7 @@ function render(data, articleText) {
   const METHODS = {
     lr_weights: 'the model\u2019s own word weights',
     integrated_gradients: 'a gradient-based method that traces the answer back to words',
+    gradient_x_input: 'gradient \u00d7 input, a fast method that traces the answer back to each word',
     lime: 'LIME, which tests small changes to the text'
   };
   const words = (data.top_words || []).slice().sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));

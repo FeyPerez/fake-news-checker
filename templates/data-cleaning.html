@@ -38,7 +38,7 @@
       <p>A model can score very high by spotting website clues instead of reading the content. We call these clues <span class="term" tabindex="0" data-tip="A leak or shortcut is a clue, like a website name, that lets a model guess the label without reading the content.">leaks or shortcuts</span>. Before training, we searched each dataset for them and removed them, so the model has to learn from the writing itself.</p>
     </section>
 
-    <h2 class="section-title">The four datasets</h2>
+    <h2 class="section-title">The five datasets</h2>
     <p>Open each dataset to see what we found in it.</p>
     
       <details class="fold" open>
@@ -61,26 +61,41 @@
     
       <details class="fold" >
         <summary>PFNC, Philippine Fake News Corpus <span class="tag">English, Philippine news</span></summary>
-        <p>Philippine news in English, mostly. We use it for testing only, never for training or tuning.</p>
+        <p>Philippine news in English, mostly. We split it by article: 60% for training, 20% for choosing the model, and 20% locked for the final test.</p>
         <div class="two-col">
           <div><h3>Clues we found</h3><ul><li>Labels come from how credible the website is, not from checking each article.</li><li>One fake source is a satire site, which counts as fake in the main results.</li><li>Site names and web links appeared inside article text.</li><li>Some fake sources have very few articles.</li></ul></div>
-          <div><h3>What we did</h3><ul><li>Dropped author, URL and date columns.</li><li>Removed site names and web links from the text.</li><li>Kept the site name only for per-site checks.</li><li>Reported scores with and without the satire site.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Dropped author, URL and date columns.</li><li>Removed site names and web links from the text.</li><li>Kept the site name only for per-site checks.</li><li>Reported scores with and without the satire site.</li><li>Used at most 1,000 training articles per site, and gave real and fake training articles equal weight.</li></ul></div>
         </div>
       </details>
     
       <details class="fold" >
-        <summary>WELFake, non-ISOT part <span class="tag">English, optional extra test</span></summary>
+        <summary>WELFake, non-ISOT part <span class="tag">English, extra test</span></summary>
         <p>A larger collection of English articles. Much of it repeats ISOT, so only the part that does not overlap is used.</p>
         <div class="two-col">
           <div><h3>Clues we found</h3><ul><li>A large share of its rows are copies of ISOT articles.</li><li>Real articles ended with publisher names in the title.</li><li>Some fake entries were not in English.</li><li>Its label code was the reverse of its documentation.</li></ul></div>
-          <div><h3>What we did</h3><ul><li>Kept only the part that does not overlap ISOT.</li><li>Removed publisher endings, links, empty texts and duplicates.</li><li>Removed non-English rows.</li><li>Marked it as an optional extra test. Ask the team for its current status.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Kept only the part that does not overlap ISOT.</li><li>Removed publisher endings, links, empty texts and duplicates.</li><li>Removed non-English rows.</li><li>Split it 50/50: one half to choose the model, one half locked for the final test. It is never used for training.</li></ul></div>
         </div>
       </details>
+
+      <details class="fold" >
+        <summary>misinfo-general (cleaned NELA-GT 2022) <span class="tag">English, many outlets</span></summary>
+        <p>English news from many outlets in 2022. Each article is labeled by its outlet's credibility rating, not checked one by one.</p>
+        <div class="two-col">
+          <div><h3>Clues we found</h3><ul><li>Labels come from the outlet, not from the article.</li><li>Some words in the text were replaced by @ signs.</li><li>Some outlets are satire sites.</li></ul></div>
+          <div><h3>What we did</h3><ul><li>Removed the @ signs.</li><li>Real: outlets rated left to right or pro-science. Fake: outlets rated questionable or conspiracy. Dropped satire.</li><li>Used at most 200 articles per outlet.</li><li>Split by outlet (70% train, 15% to choose the model, 15% locked test), so test outlets are never seen in training.</li></ul></div>
+        </div>
+      </details>
+
+    <h2 class="section-title">Other data we tried or are collecting</h2>
+    <ul class="plain">
+      <li><strong>BalitaNLP</strong> (real Filipino news) and <strong>CC-News</strong> Philippine sites (real English news): we tried adding them to training. Each try broke one of the rules we set beforehand, so the final model does not use them.</li>
+      <li><strong>Hand-collected Filipino set:</strong> fake posts debunked by fact-checkers and real articles from Filipino outlets the model never saw. It is for testing only and is not scored yet.</li>
+    </ul>
 
     <h2 class="section-title">Safeguards we follow</h2>
     <ul class="plain">
       <li>Test sets are set aside early and locked before any training.</li>
-      <li>PFNC is for testing only. We never train or tune on it.</li>
+      <li>Locked test parts (ISOT, Fake News Filipino, PFNC, WELFake, misinfo-general) are never used for training or tuning, and are scored once at the end.</li>
       <li>Every random step uses the same fixed seed, so results can be repeated.</li>
       <li>Scores are reported for each language, never as one combined number.</li>
       <li>If top words turn out to be site names or source tags, we treat it as a leak and clean again.</li>

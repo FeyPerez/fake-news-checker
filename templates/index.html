@@ -118,7 +118,8 @@
         <li><strong>It reads word patterns. It does not check facts.</strong><span>It cannot tell whether a claim is true. It only compares the writing with the real and fake articles it learned from.</span></li>
         <li><strong>The score is an estimate.</strong><span>It shows how much the text looks like the fake articles the model learned from, not a verdict from a fact-checker.</span></li>
         <li><strong>Highlighted words are clues, not proof.</strong><span>They show what pushed the model one way or the other.</span></li>
-        <li><strong>Articles from unseen sources are our weak spot.</strong><span>Treat the result with extra care when the article comes from a website the model did not train on.</span></li>
+        <li><strong>Articles from new sources score a little lower.</strong><span>On English news from outlets the model never saw, it scores 0.81 and 0.77 macro F1, against 0.97 to 1.00 on familiar sources. Take extra care with articles from websites the model did not train on.</span></li>
+        <li><strong>Real Filipino tabloid news is often marked fake.</strong><span>Treat a FAKE result on Filipino tabloid-style news with extra caution.</span></li>
         <li><strong>Mixed Filipino and English text is harder.</strong><span>Language detection is less certain for <span class="term" tabindex="0" data-tip="Taglish is text that mixes Tagalog or Filipino with English.">Taglish</span>.</span></li>
       </ul>
     </section>
