@@ -6,3 +6,9 @@ gunicorn>=22.0
 #   scikit-learn==1.5.2
 #   joblib
 #   numpy
+
+# Needed only for MODEL_BACKEND=transformer (the final v2 model).  On a PC with an
+# NVIDIA GPU, install torch with CUDA FIRST (see README), then uncomment:
+#   torch
+#   transformers
+#   sentencepiece

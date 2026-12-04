@@ -73,4 +73,6 @@ if __name__ == "__main__":
     # To test from a phone on the same Wi-Fi, set HOST=0.0.0.0 first (debug mode turns off).
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", 5000))
-    app.run(host=host, port=port, debug=(host == "127.0.0.1"))
+    # The reloader (part of debug mode) starts the app twice. With the transformer that would load the 1.1 GB model twice.
+    app.run(host=host, port=port, debug=(host == "127.0.0.1"),
+            use_reloader=model_adapter.BACKEND != "transformer")

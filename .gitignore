@@ -9,3 +9,7 @@ data/
 datasets/
 *.csv
 !tests/test_texts.csv
+
+# Model files stay off GitHub (the v2 model is about 1.1 GB)
+models/*
+!models/.gitkeep

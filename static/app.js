@@ -191,6 +191,7 @@ function render(data, articleText) {
   const METHODS = {
     lr_weights: 'the model\u2019s own word weights',
     integrated_gradients: 'a gradient-based method that traces the answer back to words',
+    gradient_x_input: 'gradient \u00d7 input, a fast method that traces the answer back to each word',
     lime: 'LIME, which tests small changes to the text'
   };
   const words = (data.top_words || []).slice().sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));
