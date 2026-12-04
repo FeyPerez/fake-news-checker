@@ -149,6 +149,7 @@ Final model v2 (XLM-RoBERTa large), each locked test scored once. The hand-colle
 - The model is weaker on articles from sources it did not see in training.
 - PFNC labels come from website credibility, not from checking each article. The PFNC test part shares its websites with the training part.
 - The final model often marks REAL Filipino tabloid-style news as fake. In our check it called only 15% of real Pilipino Mirror articles real (GMA 90%, Rappler 92%). The site shows a warning on Filipino and Taglish text.
+- Short Filipino and Taglish texts are often marked fake: the same real Abante article was 0.0% FAKE in full (250 words) but 66.8% FAKE from its first 42 words. The site shows a warning on Filipino or Taglish text under 100 words.
 - The model reads only the first 512 tokens (word pieces), roughly the first few hundred words, of an article. The site shows a warning when a text is longer.
 - Mixed Filipino and English text is harder, and language detection is less certain for it.
 - The highlighted words influenced the model. They are not proof that an article is false.

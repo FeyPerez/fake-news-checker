@@ -38,7 +38,7 @@ with open(path, encoding="utf-8") as f:
             and 0.0 <= data["p_fake"] <= 1.0 and len(data["top_words"]) <= 15
         # Model-limit notes (final model only) are not part of the expected input warnings
         warn = "; ".join(w for w in data["warnings"]
-                         if not w.startswith(("Known weakness:", "Long text:")))
+                         if not w.startswith(("Known weakness:", "Long text:", "Short Filipino or Taglish text:")))
         ok = shape_ok and data["language"] == row["expected_language"] and warn == row["expected_warnings"]
         check(row["id"], ok, "got language=%s warnings=%r (expected %s, %r)" % (
             data.get("language"), warn, row["expected_language"], row["expected_warnings"]))

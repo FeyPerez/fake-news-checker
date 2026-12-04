@@ -36,6 +36,11 @@ LETTER_WORDS = re.compile(r"[^\W\d_]+", re.UNICODE)
 
 # Known weakness of the final v2 model (report-only check, Dec 3 2026, real articles called real):
 # GMA 0.900, Pilipino Mirror 0.152, Rappler 0.921.
+# Found Dec 4 2026 by hand: the same real Abante article was 0.0% FAKE in full (250 words) but 66.8% FAKE
+# from its first 42 words; all 8 short made-up Filipino/Taglish test texts were called fake. 100 words is a
+# rough cut-off chosen from these checks, not a measured threshold.
+SHORT_FIL_WORDS = 100
+SHORT_FIL_WARNING = ("Short Filipino or Taglish text: the model often marks short Filipino and Taglish texts as fake. In our check, a real Abante article was called real in full (250 words) but 66.8% fake from its first 42 words. Paste the full article for a more reliable result.")
 TABLOID_WARNING = ("Known weakness: this model often marks REAL Filipino tabloid-style news as fake. "
                    "In our check it called only 15% of real Pilipino Mirror articles real "
                    "(GMA 90%, Rappler 92%). Treat a FAKE result on Filipino news with extra caution.")
@@ -47,6 +52,8 @@ def make_warnings(text, language):
         warnings.append("Mixed language detected")
     if BACKEND == "transformer" and language in ("Filipino", "Taglish"):
         warnings.append(TABLOID_WARNING)
+        if len(LETTER_WORDS.findall(text)) < SHORT_FIL_WORDS:
+            warnings.append(SHORT_FIL_WARNING)
     if len(LETTER_WORDS.findall(text)) < 20:
         warnings.append("Very short text")
     return warnings

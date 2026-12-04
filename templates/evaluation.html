@@ -142,6 +142,7 @@
     <div class="limits">
       <p><strong>Articles from unseen sources.</strong> Much better than our first models, but still lower than on familiar sources: 0.808 and 0.772 macro F1 on English outlets the model never saw, against 0.972 to 0.999 on familiar ones.</p>
       <p><strong>Real Filipino tabloid news.</strong> In a check on real articles only, the model called 15.2% of Pilipino Mirror articles real, against 90.0% for GMA and 92.1% for Rappler. A likely reason: many fake articles in our Filipino training data are written in a tabloid style.</p>
+      <p><strong>Short Filipino and Taglish text.</strong> Short Filipino and Taglish texts are often marked fake. In a check by hand, the same real Abante article was 0.0% FAKE in full (250 words) but 66.8% FAKE from its first 42 words. All 8 short Filipino and Taglish texts in our website test set were called fake. Full-length real articles from GMA and Abante were called real.</p>
       <p><strong>Long articles.</strong> The model reads only the first 512 word pieces of an article.</p>
       <p><strong>PFNC labels come from the website, not the article.</strong> A true article on a flagged site is labeled fake, so PFNC results need careful reading.</p>
       <p><strong>Filipino label direction.</strong> The original Filipino file uses the opposite label codes, so we flipped them when loading the data.</p>
