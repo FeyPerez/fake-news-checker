@@ -142,7 +142,7 @@ This runs the 19 texts in `tests/test_texts.csv` and checks the answer shape, th
 | WELFake test half | English, outside sources | 0.808 |
 | misinfo-general locked outlets | English, unseen outlets | 0.772 |
 
-Final model v2 (XLM-RoBERTa large), each locked test scored once. The hand-collected Filipino set from unseen outlets is not scored yet.
+Final model v2 (XLM-RoBERTa large), each locked test scored once. A hand-collected Filipino set from unseen outlets was started but not used, because the collected data was not consistent enough.
 
 **Limits:**
 

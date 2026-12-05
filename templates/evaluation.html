@@ -73,8 +73,8 @@
           <tr><th>Actually fake</th><td>3.0%</td><td>97.0%</td></tr>
         </tbody></table></div>
         <h3>Filipino test with unseen sources</h3>
-        <p>A hand-collected set from outlets the model never saw, used for testing only. It shows whether the model works on Filipino articles from anywhere.</p>
-        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>Not scored yet</strong></div></div>
+        <p>We started a hand-collected set from outlets the model never saw. When we checked it by hand, the data was not consistent enough, so we did not use it.</p>
+        <div class="metrics"><div class="metric"><span><span class="term" tabindex="0" data-tip="Macro F1 averages the F1 score of the real class and the fake class, so both count equally. F1 balances precision and recall.">Macro F1</span></span><strong>Not used</strong></div></div>
       </div>
 
       <div class="panel tabpanel" role="tabpanel" id="p-ph" aria-labelledby="t-ph" hidden>
@@ -133,7 +133,7 @@
           <tr><td>Does it work on Philippine news?</td><td>PFNC test part (split by article)</td></tr>
           <tr><td>Does it work on English news from outlets it never saw?</td><td>WELFake test half, misinfo-general locked outlets (see Unseen sources)</td></tr>
           <tr><td>Do scores depend on particular websites?</td><td>PFNC, grouped by site</td></tr>
-          <tr><td>Does it work on Filipino articles from other outlets?</td><td>Filipino test with unseen sources (not scored yet)</td></tr>
+          <tr><td>Does it work on Filipino articles from other outlets?</td><td>Filipino test with unseen sources (not used: the collected data was not consistent enough)</td></tr>
         </tbody>
       </table>
     </div>
